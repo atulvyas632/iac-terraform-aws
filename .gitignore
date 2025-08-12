@@ -1,0 +1,8 @@
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+*.auto.tfvars
+!terraform.tfvars.example
+!environments/*/*.tfvars
+.DS_Store
