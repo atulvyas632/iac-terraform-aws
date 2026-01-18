@@ -23,3 +23,11 @@ module "security" {
   source = "./modules/security"
   vpc_id = module.vpc.vpc_id
 }
+
+module "compute" {
+  source             = "./modules/ec2"
+  vpc_id             = module.vpc.vpc_id
+  private_subnet_ids = module.vpc.private_subnet_ids
+  security_group_id  = module.security.app_security_group_id
+  instance_type      = "t3.micro"
+}
