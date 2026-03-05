@@ -31,3 +31,10 @@ module "compute" {
   security_group_id  = module.security.app_security_group_id
   instance_type      = "t3.micro"
 }
+
+module "alb" {
+  source            = "./modules/alb"
+  vpc_id            = module.vpc.vpc_id
+  public_subnet_ids = module.vpc.public_subnet_ids
+  security_group_id = module.security.alb_security_group_id
+}
